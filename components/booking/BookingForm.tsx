@@ -161,6 +161,10 @@ export default function BookingForm() {
           <span className="font-medium">{values.email.trim()}</span>. This isn&apos;t a confirmed booking yet. Someone
           from our team will be in touch to confirm a time.
         </p>
+        <p className="mt-4 rounded-(--radius-md) bg-(--color-warning-bg) px-4 py-3 text-sm text-(--color-warning-text)">
+          <span className="font-semibold">Sample project.</span> {siteConfig.name} is a fictional practice made to
+          demonstrate a website concept. No appointment has been made and no one will contact you about this request.
+        </p>
         <button
           type="button"
           onClick={startOver}

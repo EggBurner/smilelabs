@@ -47,6 +47,8 @@ function rows(pairs: [string, string][]) {
   return { text, html: `<table style="border-collapse:collapse;font-size:15px">${html}</table>` };
 }
 
+const SAMPLE_PROJECT_NOTICE = `Sample project: ${siteConfig.name} is a fictional practice made to demonstrate a website concept. No appointment has been made and no one will contact you about this request.`;
+
 function wrap(inner: string) {
   return `<div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#121A1D;line-height:1.6">
 <p style="margin:0 0 16px;font-weight:700;color:#167D80">${escapeHtml(siteConfig.name)}</p>
@@ -72,13 +74,17 @@ This is a request, not a confirmed booking yet. Someone from our team will conta
 
 If you need to change anything, call us on ${siteConfig.phoneDisplay}.
 
-${siteConfig.name}`;
+${siteConfig.name}
+
+---
+${SAMPLE_PROJECT_NOTICE}`;
 
   const html = wrap(`<p>Hi ${escapeHtml(firstName)},</p>
 <p>Thanks for sending an appointment request to ${escapeHtml(siteConfig.name)}. We've received it.</p>
 ${details.html}
 <p>This is a request, not a confirmed booking yet. Someone from our team will contact you to confirm a time.</p>
-<p>If you need to change anything, call us on ${escapeHtml(siteConfig.phoneDisplay)}.</p>`);
+<p>If you need to change anything, call us on ${escapeHtml(siteConfig.phoneDisplay)}.</p>
+<p style="margin-top:24px;padding:12px 16px;border-radius:8px;background:#FFF4E0;color:#8A5200;font-size:14px">${escapeHtml(SAMPLE_PROJECT_NOTICE)}</p>`);
 
   return {
     subject: `${siteConfig.name}: we've received your appointment request`,

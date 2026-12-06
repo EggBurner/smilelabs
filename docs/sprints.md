@@ -105,7 +105,8 @@ Avoid  Buzzword-heavy lines like "unlock your potential," generic stock mockups,
 - Baseline no-JS usability check on informational pages
 
 > Done: source photos downscaled (≈24 MB → 1.4 MB) and loaded via static imports (blur placeholder, immutable cache, AVIF/WebP); skip link + focusable `<main>`; scroll padding so the sticky header/bottom bar never hide focused content; input borders at 3:1 (`--color-border-input`); message hint linked via `aria-describedby`; submitting state announced; token text pairs all ≥ 4.5:1. No-JS: all 6 pages server-render content, headings, and plain nav links; the Book form posts (no PII in the URL) and a `<noscript>` notice points to phone/email.
-> Manual (owner, in browser): Lighthouse 90+ on all 6 pages (AC-61/62) and mobile/desktop overlap / horizontal-scroll check (AC-55).
+> Verified (owner, in browser, 2026-12-07): Lighthouse **100/100/100/100** (performance, accessibility, best practices, SEO) on all 6 public pages, mobile and desktop (AC-61, AC-62).
+> Manual (owner, in browser): mobile/desktop overlap / horizontal-scroll check (AC-55).
 
 ---
 

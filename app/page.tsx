@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo";
+import AsciiTooth from "@/components/home/AsciiTooth";
 
 export const metadata: Metadata = pageMetadata({ description: siteConfig.description, path: "/" });
 
@@ -63,19 +64,7 @@ export default function Home() {
           </div>
 
           <div className="flex aspect-square items-center justify-center rounded-(--radius-xl) bg-(--color-surface-tint) shadow-(--shadow-lg) md:aspect-[4/5]">
-            <svg
-              viewBox="0 0 24 24"
-              className="h-24 w-24 text-teal-600 md:h-32 md:w-32"
-              aria-hidden="true"
-              fill="none"
-            >
-              <path
-                d="M12 3c-2.1 0-3.6 1.1-4.6 1.1-1.2 0-2.4-.6-3.4-.1C2.6 4.6 2 6.1 2 8c0 3.4 1.3 7 2.6 9.4.8 1.5 1.6 2.6 2.6 2.6.9 0 1.2-.7 1.6-2.1.4-1.5.7-3.1 1.6-3.1s1.2 1.6 1.6 3.1c.4 1.4.7 2.1 1.6 2.1 1 0 1.8-1.1 2.6-2.6C17.7 15 19 11.4 19 8c0-1.9-.6-3.4-2-4-1-.5-2.2.1-3.4.1C12.6 4.1 12 3 12 3Z"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <AsciiTooth />
           </div>
         </div>
       </section>

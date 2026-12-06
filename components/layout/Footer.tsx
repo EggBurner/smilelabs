@@ -21,6 +21,13 @@ export default function Footer() {
           </ul>
         </nav>
       </div>
+      <div className="border-t border-(--color-border)">
+        <p className="mx-auto w-full max-w-[var(--container-page)] px-[var(--space-gutter)] py-4 text-xs text-(--color-text-muted)">
+          <span className="font-semibold text-(--color-text)">Sample project.</span>{" "}
+          {siteConfig.name} is a fictional dental practice made to demonstrate a website concept.
+          The clinic, team, and contact details are for demonstration only.
+        </p>
+      </div>
     </footer>
   );
 }
