@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { timezoneLabel, weeklySchedule } from "@/lib/clinic-hours";
+import ClinicStatusBadge from "@/components/layout/ClinicStatusBadge";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Phone, email, address, and directions for Brightline Dental.",
-};
+  description: "Phone, email, address, opening hours, and directions for Brightline Dental.",
+  path: "/contact",
+});
 
 const linkClass = "text-lg font-medium text-(--color-primary) underline-offset-2 hover:underline";
 
@@ -14,6 +18,9 @@ export default function ContactPage() {
   // Only render values that are configured (AC-22.2).
   const hasPhone = Boolean(siteConfig.phoneDisplay && siteConfig.phoneHref);
   const hasEmail = Boolean(siteConfig.email && siteConfig.emailHref);
+  // Hours are shown only when both hours and a valid timezone are configured (AC-68.2).
+  const schedule =
+    siteConfig.hours.length > 0 && timezoneLabel(siteConfig.timezone) ? weeklySchedule() : null;
 
   return (
     <section className="mx-auto w-full max-w-[var(--container-page)] px-[var(--space-gutter)] py-[var(--space-section)]">
@@ -45,6 +52,29 @@ export default function ContactPage() {
                 <a href={siteConfig.emailHref} className={linkClass}>
                   {siteConfig.email}
                 </a>
+              </dd>
+            </div>
+          )}
+          {schedule && (
+            <div>
+              <dt className="flex flex-wrap items-center gap-2 text-sm font-semibold text-(--color-text-muted)">
+                Opening hours <ClinicStatusBadge />
+              </dt>
+              <dd className="mt-2">
+                <table className="text-(--color-text)">
+                  <caption className="sr-only">Opening hours, clinic local time</caption>
+                  <tbody>
+                    {schedule.map((row) => (
+                      <tr key={row.day}>
+                        <th scope="row" className="py-0.5 pr-6 text-left font-medium">{row.label}</th>
+                        <td className={`py-0.5 ${row.ranges.length ? "" : "text-(--color-text-muted)"}`}>
+                          {row.ranges.length ? row.ranges.join(", ") : "Closed"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-2 text-sm text-(--color-text-muted)">Times are clinic local time ({timezoneLabel(siteConfig.timezone)}).</p>
               </dd>
             </div>
           )}

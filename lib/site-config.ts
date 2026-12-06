@@ -46,7 +46,23 @@ export const siteConfig = {
     "Bus routes 12 and 40 stop outside on Harbour Lane.",
     "Step-free entrance and an accessible restroom on the same floor.",
   ] as readonly string[],
-  // TODO (Sprint 4 / US-25, US-31, US-68): authoritative operating hours + timezone.
-  hours: null as string | null,
-  timezone: null as string | null,
+  // Canonical production origin, used for metadataBase, sitemap, robots, and JSON-LD.
+  url: "https://brightline.abebuilds.dev",
+
+  // Authoritative operating hours (US-31, US-33). The badge, Contact page, and
+  // JSON-LD all read these. Times are clinic-local, 24h "HH:MM". Days not
+  // listed are closed. Set timezone to null to see the missing-config state (AC-68.2).
+  timezone: "America/Los_Angeles" as string | null,
+  hours: [
+    { days: ["Mon", "Tue", "Wed", "Thu", "Fri"], opens: "08:00", closes: "17:00" },
+    { days: ["Sat"], opens: "09:00", closes: "13:00" },
+  ] as readonly OpeningHours[],
 } as const;
+
+export type Weekday = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun";
+
+export type OpeningHours = {
+  days: readonly Weekday[];
+  opens: string;
+  closes: string;
+};

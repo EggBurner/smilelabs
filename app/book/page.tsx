@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import BookingForm from "@/components/booking/BookingForm";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Book an appointment",
-  description: "Request an appointment at Brightline Dental.",
-};
+  description: "Request an appointment at Brightline Dental online. Choose a service and a preferred time, and our team will contact you to confirm.",
+  path: "/book",
+});
 
 export default function BookPage() {
   return (

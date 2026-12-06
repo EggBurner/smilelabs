@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
-  return { title: service.name, description: service.description };
+  return pageMetadata({ title: service.name, description: service.description, path: `/services/${service.slug}` });
 }
 
 export default async function ServiceDetailPage({ params }: PageProps<"/services/[slug]">) {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_ITEMS, siteConfig } from "@/lib/site-config";
+import ClinicStatusBadge from "@/components/layout/ClinicStatusBadge";
 
 function Logomark() {
   return (
@@ -28,13 +29,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-(--z-nav) border-b border-(--color-border) bg-(--color-bg)/95 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-[var(--container-page)] flex-col gap-2 px-[var(--space-gutter)] py-3 md:flex-row md:items-center md:justify-between md:gap-6">
-        <Link
-          href="/"
-          className="flex items-center gap-2 py-1 text-lg font-semibold tracking-tight text-(--color-text)"
-        >
-          <Logomark />
-          {siteConfig.name}
-        </Link>
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="flex items-center gap-2 py-1 text-lg font-semibold tracking-tight text-(--color-text)"
+          >
+            <Logomark />
+            {siteConfig.name}
+          </Link>
+          <ClinicStatusBadge />
+        </div>
 
         <nav aria-label="Primary" className="-mx-1 overflow-x-auto">
           <ul className="flex min-w-max items-center gap-1 px-1 text-sm font-medium">

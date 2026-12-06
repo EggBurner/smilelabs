@@ -84,7 +84,7 @@ Avoid  Buzzword-heavy lines like "unlock your potential," generic stock mockups,
 - Generated sitemap (all 6 public routes) and robots file
 - Open Graph image and per-route title/description metadata
 
-> Open item carried from `acceptance-criteria.md`: clinic timezone and operating hours values are not yet defined in `notes.md` — needed before AC-25/AC-68 can be verified against real values.
+> Resolved: clinic timezone is `America/Los_Angeles`; hours are Mon–Fri 08:00–17:00, Sat 09:00–13:00, Sun closed; production URL is `https://brightline.abebuilds.dev`. All are configured in `lib/site-config.ts`.
 
 ---
 

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getListedTeam, type TeamMember } from "@/lib/team";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Team",
   description: "Meet the Brightline Dental team: names, roles, training, and experience.",
-};
+  path: "/team",
+});
 
 function DetailList({ label, items }: { label: string; items: readonly string[] }) {
   if (items.length === 0) return null;

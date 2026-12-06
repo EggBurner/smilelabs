@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description: "How Brightline Dental handles information submitted through the appointment request form.",
-};
+  path: "/privacy",
+});
 
 const collected = [
   ["Name", "So we know who the request is from."],

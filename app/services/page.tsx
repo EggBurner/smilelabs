@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getListedServices } from "@/lib/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
-  description: "Dental services offered by Brightline Dental.",
-};
+  description: "Checkups and cleans, fillings, whitening, children's dentistry, emergency appointments, and consultations at Brightline Dental.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const services = getListedServices();
