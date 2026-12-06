@@ -33,8 +33,19 @@ export const siteConfig = {
   email: "hello@brightlinedental.example",
   emailHref: "mailto:hello@brightlinedental.example",
 
-  // TODO (Sprint 3 / US-23): authoritative street address + directions context.
-  address: null as string | null,
+  // Fictional address (US-23). Set to null to hide it; nothing is invented in its place.
+  address: {
+    street: "214 Harbour Lane, Suite 3",
+    locality: "Brightwater",
+    region: "CA",
+    postalCode: "90000",
+  } as { street: string; locality: string; region: string; postalCode: string } | null,
+  directions: [
+    "Ground floor of the Harbour Lane medical building, next to the pharmacy.",
+    "Free patient parking behind the building; enter from Mill Street.",
+    "Bus routes 12 and 40 stop outside on Harbour Lane.",
+    "Step-free entrance and an accessible restroom on the same floor.",
+  ] as readonly string[],
   // TODO (Sprint 4 / US-25, US-31, US-68): authoritative operating hours + timezone.
   hours: null as string | null,
   timezone: null as string | null,

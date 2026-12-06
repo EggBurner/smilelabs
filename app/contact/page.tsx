@@ -1,46 +1,84 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact information for Brightline Dental.",
+  description: "Phone, email, address, and directions for Brightline Dental.",
 };
 
+const linkClass = "text-lg font-medium text-(--color-primary) underline-offset-2 hover:underline";
+
 export default function ContactPage() {
+  const { address, directions } = siteConfig;
+  // Only render values that are configured (AC-22.2).
+  const hasPhone = Boolean(siteConfig.phoneDisplay && siteConfig.phoneHref);
+  const hasEmail = Boolean(siteConfig.email && siteConfig.emailHref);
+
   return (
     <section className="mx-auto w-full max-w-[var(--container-page)] px-[var(--space-gutter)] py-[var(--space-section)]">
       <h1 className="text-3xl font-bold tracking-tight text-(--color-text)">Contact us</h1>
       <p className="mt-3 max-w-prose text-(--color-text-muted)">
-        Reach Brightline Dental directly by phone or email.
+        Call or email us with questions, or{" "}
+        <Link href="/book" className="font-medium text-(--color-primary) underline-offset-2 hover:underline">
+          request an appointment
+        </Link>{" "}
+        online and we&apos;ll get back to you to confirm a time.
       </p>
 
-      <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-        <div>
-          <dt className="text-sm font-semibold text-(--color-text-muted)">Phone</dt>
-          <dd className="mt-1">
-            <a
-              href={siteConfig.phoneHref}
-              className="text-lg font-medium text-(--color-primary) underline-offset-2 hover:underline"
-            >
-              {siteConfig.phoneDisplay}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="text-sm font-semibold text-(--color-text-muted)">Email</dt>
-          <dd className="mt-1">
-            <a
-              href={siteConfig.emailHref}
-              className="text-lg font-medium text-(--color-primary) underline-offset-2 hover:underline"
-            >
-              {siteConfig.email}
-            </a>
-          </dd>
-        </div>
-      </dl>
+      <div className="mt-10 grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
+        <dl className="space-y-6">
+          {hasPhone && (
+            <div>
+              <dt className="text-sm font-semibold text-(--color-text-muted)">Phone</dt>
+              <dd className="mt-1">
+                <a href={siteConfig.phoneHref} className={linkClass}>
+                  {siteConfig.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+          )}
+          {hasEmail && (
+            <div>
+              <dt className="text-sm font-semibold text-(--color-text-muted)">Email</dt>
+              <dd className="mt-1">
+                <a href={siteConfig.emailHref} className={linkClass}>
+                  {siteConfig.email}
+                </a>
+              </dd>
+            </div>
+          )}
+          {address && (
+            <div>
+              <dt className="text-sm font-semibold text-(--color-text-muted)">Address</dt>
+              <dd className="mt-1">
+                <address className="text-lg not-italic text-(--color-text)">
+                  {address.street}
+                  <br />
+                  {address.locality}, {address.region} {address.postalCode}
+                </address>
+              </dd>
+            </div>
+          )}
+        </dl>
 
-      <p className="mt-10 text-sm text-(--color-text-muted)">
-        Our clinic address and directions will be published here shortly.
+        {address && directions.length > 0 && (
+          <div className="rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-6">
+            <h2 className="text-lg font-semibold text-(--color-text)">Finding us</h2>
+            <ul className="mt-4 space-y-3 text-(--color-text)">
+              {directions.map((line) => (
+                <li key={line} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--color-primary)" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <p className="mt-10 max-w-prose rounded-(--radius-md) bg-(--color-danger-bg) p-4 text-sm text-(--color-danger-text)">
+        In severe pain or have heavy bleeding or swelling? Please call us rather than emailing.
       </p>
     </section>
   );
