@@ -26,6 +26,11 @@ const EMPTY: Values = {
   message: "",
 };
 
+/** Helper text linked to its control with aria-describedby (AC-56.1). */
+const HINTS: Partial<Record<BookingField, string>> = {
+  message: "Anything we should know, like symptoms, nerves, or accessibility needs.",
+};
+
 const noopSubscribe = () => () => {};
 
 function todayIso() {
@@ -41,7 +46,7 @@ function validate(values: Values): FieldErrors {
 }
 
 const inputClass =
-  "mt-1.5 block w-full min-h-(--tap-min) rounded-(--radius-md) border bg-(--color-bg) px-3.5 py-2.5 text-base text-(--color-text) transition-colors duration-(--dur-fast) placeholder:text-(--color-neutral-400) aria-[invalid=true]:border-(--color-danger-text) border-(--color-border-strong) hover:border-(--color-neutral-400)";
+  "mt-1.5 block w-full min-h-(--tap-min) rounded-(--radius-md) border bg-(--color-bg) px-3.5 py-2.5 text-base text-(--color-text) transition-colors duration-(--dur-fast) placeholder:text-(--color-neutral-400) aria-[invalid=true]:border-(--color-danger-text) border-(--color-border-input) hover:border-(--color-neutral-600)";
 
 export default function BookingForm() {
   const id = useId();
@@ -54,9 +59,12 @@ export default function BookingForm() {
   const [touched, setTouched] = useState<Partial<Record<BookingField, boolean>>>({});
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  /** Minutes until the API accepts another request, when it rate-limited us (AC-67.3). */
+  const [retryMinutes, setRetryMinutes] = useState<number | null>(null);
 
   const fieldId = (f: BookingField) => `${id}-${f}`;
   const errorId = (f: BookingField) => `${id}-${f}-error`;
+  const hintId = (f: BookingField) => `${id}-${f}-hint`;
 
   /** Re-check one field against the shared schema (AC-15.2, AC-45.1). */
   function checkField(field: BookingField, next: Values) {
@@ -125,6 +133,9 @@ export default function BookingForm() {
       return;
     }
 
+    setRetryMinutes(
+      data && data.error === "rate_limited" ? Math.max(1, Math.ceil(data.retryAfterSeconds / 60)) : null,
+    );
     setStatus("error");
     requestAnimationFrame(() => statusRef.current?.focus());
   }
@@ -164,7 +175,7 @@ export default function BookingForm() {
   const submitting = status === "submitting";
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-describedby={`${id}-legend`} className="space-y-6">
+    <form onSubmit={onSubmit} method="post" noValidate aria-busy={submitting} aria-describedby={`${id}-legend`} className="space-y-6">
       <p id={`${id}-legend`} className="text-sm text-(--color-text-muted)">
         Fields marked <span className="font-semibold text-(--color-text)">Required</span> must be filled in.
       </p>
@@ -177,19 +188,33 @@ export default function BookingForm() {
           className="rounded-(--radius-md) border border-(--color-danger-text)/30 bg-(--color-danger-bg) p-4 text-(--color-danger-text) outline-none"
         >
           <p className="font-semibold">We couldn&apos;t send your request.</p>
-          <p className="mt-1 text-sm">
-            Your details are still here. Please try again, or call us on{" "}
-            <a href={siteConfig.phoneHref} className="font-semibold underline underline-offset-2">
-              {siteConfig.phoneDisplay}
-            </a>
-            .
-          </p>
-          <button
-            type="submit"
-            className="mt-3 inline-flex min-h-(--tap-min) items-center rounded-(--radius-md) bg-(--color-danger-solid) px-4 text-sm font-semibold text-white"
-          >
-            Try again
-          </button>
+          {retryMinutes ? (
+            <p className="mt-1 text-sm">
+              We&apos;ve received several requests from your connection in a short time. Your details are still
+              here. Please wait about {retryMinutes} {retryMinutes === 1 ? "minute" : "minutes"} before trying
+              again, or call us on{" "}
+              <a href={siteConfig.phoneHref} className="font-semibold underline underline-offset-2">
+                {siteConfig.phoneDisplay}
+              </a>
+              .
+            </p>
+          ) : (
+            <>
+              <p className="mt-1 text-sm">
+                Your details are still here. Please try again, or call us on{" "}
+                <a href={siteConfig.phoneHref} className="font-semibold underline underline-offset-2">
+                  {siteConfig.phoneDisplay}
+                </a>
+                .
+              </p>
+              <button
+                type="submit"
+                className="mt-3 inline-flex min-h-(--tap-min) items-center rounded-(--radius-md) bg-(--color-danger-solid) px-4 text-sm font-semibold text-white"
+              >
+                Try again
+              </button>
+            </>
+          )}
         </div>
       )}
 
@@ -255,7 +280,8 @@ export default function BookingForm() {
           fieldId={fieldId}
           errorId={errorId}
           className="sm:col-span-2"
-          hint="Anything we should know, like symptoms, nerves, or accessibility needs."
+          hint={HINTS.message}
+          hintId={hintId}
         >
           <textarea rows={4} maxLength={1000} className={`${inputClass} resize-y`} {...common("message")} />
         </Field>
@@ -285,6 +311,9 @@ export default function BookingForm() {
         </button>
         <p className="text-sm text-(--color-text-muted)">We&apos;ll confirm the time with you before it&apos;s booked.</p>
       </div>
+      <p role="status" className="sr-only">
+        {submitting ? "Sending your appointment request." : ""}
+      </p>
     </form>
   );
 
@@ -297,7 +326,9 @@ export default function BookingForm() {
       required: field !== "message",
       "aria-required": field !== "message",
       "aria-invalid": hasError,
-      "aria-describedby": hasError ? errorId(field) : undefined,
+      "aria-describedby":
+        [HINTS[field] ? hintId(field) : null, hasError ? errorId(field) : null].filter(Boolean).join(" ") ||
+        undefined,
       onChange: (e: { target: { value: string } }) => onChange(field, e.target.value),
       onBlur: () => onBlur(field),
     };
@@ -312,6 +343,7 @@ function Field({
   fieldId,
   errorId,
   hint,
+  hintId,
   className = "",
   children,
 }: {
@@ -322,6 +354,7 @@ function Field({
   fieldId: (f: BookingField) => string;
   errorId: (f: BookingField) => string;
   hint?: string;
+  hintId?: (f: BookingField) => string;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -334,7 +367,11 @@ function Field({
           {required ? "Required" : "Optional"}
         </span>
       </label>
-      {hint && <p className="mt-1 text-sm text-(--color-text-muted)">{hint}</p>}
+      {hint && (
+        <p id={hintId?.(field)} className="mt-1 text-sm text-(--color-text-muted)">
+          {hint}
+        </p>
+      )}
       {children}
       {error && (
         <p id={errorId(field)} className="mt-1.5 text-sm font-medium text-(--color-danger-text)">

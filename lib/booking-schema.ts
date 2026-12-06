@@ -107,4 +107,5 @@ export function toFieldErrors(error: z.ZodError): FieldErrors {
 export type BookingResponse =
   | { ok: true }
   | { ok: false; error: "validation"; fieldErrors: FieldErrors }
+  | { ok: false; error: "rate_limited"; retryAfterSeconds: number }
   | { ok: false; error: "bad_request" | "delivery_failed" | "config_error" | "server_error" };

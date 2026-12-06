@@ -46,6 +46,7 @@
   --color-surface-tint:  var(--color-teal-50);      /* highlight sections */
   --color-border:        var(--color-neutral-200);
   --color-border-strong: var(--color-neutral-300);
+  --color-border-input:  #7E8F95;                  /* form control edges, 3.4:1 on white (WCAG 1.4.11) */
   --color-text:          var(--color-neutral-900);
   --color-text-muted:    var(--color-neutral-500);
   --color-primary:       var(--color-teal-600);

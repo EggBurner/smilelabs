@@ -8,14 +8,22 @@
  * describes what a visit involves, never a guaranteed result (US-28).
  */
 
+import type { StaticImageData } from "next/image";
+import checkupImg from "@/public/images/services/checkup-and-clean.jpg";
+import fillingsImg from "@/public/images/services/fillings.jpg";
+import whiteningImg from "@/public/images/services/whitening.jpg";
+import childrenImg from "@/public/images/services/children-dentistry.jpg";
+import emergencyImg from "@/public/images/services/emergency.jpg";
+import consultationImg from "@/public/images/services/consultation.jpg";
+
 export type DentalService = {
   /** URL segment for /services/[slug]. */
   slug: string;
   name: string;
   /** One-line summary shown on the Services list. */
   description: string;
-  /** Path under /public. */
-  image: string;
+  /** Static import: gives intrinsic size, a blur placeholder, and a hashed, long-cached URL. */
+  image: StaticImageData;
   imageAlt: string;
   /** Longer explanation paragraphs for the detail page. */
   details: readonly string[];
@@ -33,7 +41,7 @@ export const SERVICES = [
     name: "Checkup and clean",
     description:
       "A routine exam, professional clean, and a plain-language summary of anything worth keeping an eye on.",
-    image: "/images/services/checkup-and-clean.jpg",
+    image: checkupImg,
     imageAlt: "A dentist examining a patient's teeth during a routine checkup",
     details: [
       "Regular checkups let us spot small issues before they turn into bigger ones. We look at your teeth, gums, and bite, and check for signs of decay, gum disease, or wear.",
@@ -52,7 +60,7 @@ export const SERVICES = [
     slug: "fillings",
     name: "Fillings",
     description: "Tooth-coloured fillings to repair cavities and small chips.",
-    image: "/images/services/fillings.jpg",
+    image: fillingsImg,
     imageAlt: "Dental instruments prepared for a filling",
     details: [
       "When decay or a small chip damages a tooth, a filling can restore its shape and help protect it from further damage. We use tooth-coloured composite material that's matched to your natural shade.",
@@ -71,7 +79,7 @@ export const SERVICES = [
     slug: "teeth-whitening",
     name: "Teeth whitening",
     description: "In-chair or take-home whitening, discussed with you first so expectations are realistic.",
-    image: "/images/services/whitening.jpg",
+    image: whiteningImg,
     imageAlt: "A patient smiling after a teeth whitening appointment",
     details: [
       "Whitening can lighten stains from coffee, tea, and everyday wear. How much lighter your teeth become varies from person to person, and existing fillings or crowns won't change colour.",
@@ -90,7 +98,7 @@ export const SERVICES = [
     slug: "childrens-dentistry",
     name: "Children's dentistry",
     description: "Gentle, unhurried visits for kids, with time to get comfortable in the chair.",
-    image: "/images/services/children-dentistry.jpg",
+    image: childrenImg,
     imageAlt: "A child sitting in a dental chair with a dentist nearby",
     details: [
       "A good first experience at the dentist sets the tone for years to come. We keep children's visits relaxed, explain each step in words they understand, and never rush.",
@@ -109,7 +117,7 @@ export const SERVICES = [
     slug: "emergency-appointment",
     name: "Emergency appointment",
     description: "For toothache, swelling, or a broken tooth. Call us if you're in severe pain.",
-    image: "/images/services/emergency.jpg",
+    image: emergencyImg,
     imageAlt: "A dental treatment room ready for an urgent appointment",
     details: [
       "Dental pain rarely arrives at a convenient time. We set aside time for urgent problems such as toothache, swelling, a knocked or broken tooth, or a lost filling or crown.",
@@ -128,7 +136,7 @@ export const SERVICES = [
     slug: "consultation",
     name: "Consultation",
     description: "Not sure what you need? Book a conversation and we'll talk through your options.",
-    image: "/images/services/consultation.jpg",
+    image: consultationImg,
     imageAlt: "A dentist talking with a patient during a consultation",
     details: [
       "Sometimes you just want to talk before committing to treatment. A consultation is time with a dentist to discuss your concerns, ask questions, and understand your options.",

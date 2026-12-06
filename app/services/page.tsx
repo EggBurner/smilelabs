@@ -42,6 +42,7 @@ export default function ServicesPage() {
                     src={s.image}
                     alt=""
                     fill
+                    placeholder="blur"
                     sizes="(min-width: 640px) 8rem, 5.5rem"
                     className="object-cover"
                   />

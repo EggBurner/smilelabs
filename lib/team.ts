@@ -6,12 +6,19 @@
  * photos are stock images, not the people described.
  */
 
+import type { StaticImageData } from "next/image";
+import davidImg from "@/public/images/team/David.jpg";
+import samanthaImg from "@/public/images/team/samantha.jpg";
+import andrewImg from "@/public/images/team/andrew.jpg";
+import majorImg from "@/public/images/team/Major.jpg";
+import malindaImg from "@/public/images/team/malinda.jpg";
+
 export type TeamMember = {
   name: string;
   role: string;
   /** Professional profile summary (required, AC-07.1). */
   summary: string;
-  image: string;
+  image: StaticImageData;
   imageAlt: string;
   education: readonly string[];
   experience: string;
@@ -27,7 +34,7 @@ export const TEAM: readonly TeamMember[] = [
     role: "Principal Dentist",
     summary:
       "David founded Brightline with a simple rule: nobody should leave the chair unsure about what was done or why. He leads the clinic's general and restorative care and still sees patients four days a week.",
-    image: "/images/team/David.jpg",
+    image: davidImg,
     imageAlt: "Dr. David Hartmann in patterned scrubs, talking with a patient in the dental chair",
     education: [
       "Bachelor of Dental Surgery (BDS), Northfield University",
@@ -43,7 +50,7 @@ export const TEAM: readonly TeamMember[] = [
     role: "Children's Dentist",
     summary:
       "Samantha looks after our youngest patients and their parents. She takes things slowly, explains each step in kid-friendly language, and is happy to spend a first visit just getting comfortable.",
-    image: "/images/team/samantha.jpg",
+    image: samanthaImg,
     imageAlt: "Dr. Samantha Brooks in a white coat and face mask",
     education: [
       "Doctor of Dental Medicine (DMD), Westlake School of Dentistry",
@@ -59,7 +66,7 @@ export const TEAM: readonly TeamMember[] = [
     role: "Associate Dentist",
     summary:
       "Andrew handles a broad mix of general dentistry with a particular interest in cosmetic work. He's known for straight answers about what whitening and cosmetic treatment can and can't do for each patient.",
-    image: "/images/team/andrew.jpg",
+    image: andrewImg,
     imageAlt: "Dr. Andrew Kowalski in teal scrubs and glasses, arms crossed",
     education: [
       "Bachelor of Dental Science (BDSc), Riverside University",
@@ -75,7 +82,7 @@ export const TEAM: readonly TeamMember[] = [
     role: "Associate Dentist",
     summary:
       "Major leads our urgent-care appointments. He's calm under pressure and focuses first on finding the cause of pain and getting patients comfortable, then on a clear plan for what comes next.",
-    image: "/images/team/Major.jpg",
+    image: majorImg,
     imageAlt: "Dr. Major Ellison in blue scrubs with a stethoscope around his neck",
     education: [
       "Bachelor of Dental Surgery (BDS), Kingsgate University",
@@ -91,7 +98,7 @@ export const TEAM: readonly TeamMember[] = [
     role: "Dental Hygienist",
     summary:
       "Malinda carries out most of our cleans and is the person who'll show you exactly where the brush keeps missing. Patients tell us her cleans are thorough without being uncomfortable.",
-    image: "/images/team/malinda.jpg",
+    image: malindaImg,
     imageAlt: "Malinda Reyes in green scrubs, a surgical cap, and a face mask",
     education: [
       "Bachelor of Oral Health (Dental Hygiene), Lakeshore College",

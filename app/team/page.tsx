@@ -40,6 +40,7 @@ function MemberCard({ member, featured }: { member: TeamMember; featured: boolea
           src={member.image}
           alt={member.imageAlt}
           fill
+          placeholder="blur"
           preload={featured}
           sizes={featured ? "(min-width: 768px) 18rem, 100vw" : "(min-width: 640px) 11rem, 100vw"}
           className="object-cover object-top"

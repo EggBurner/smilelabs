@@ -32,6 +32,19 @@ export default function BookPage() {
         </div>
 
         <div className="rounded-(--radius-lg) border border-(--color-border) bg-(--color-bg) p-5 shadow-(--shadow-sm) sm:p-8">
+          <noscript>
+            <p className="mb-6 rounded-(--radius-md) bg-(--color-warning-bg) p-4 text-sm text-(--color-warning-text)">
+              The online request form needs JavaScript, which seems to be turned off. Please call us on{" "}
+              <a href={siteConfig.phoneHref} className="font-semibold underline underline-offset-2">
+                {siteConfig.phoneDisplay}
+              </a>{" "}
+              or email{" "}
+              <a href={siteConfig.emailHref} className="font-semibold underline underline-offset-2">
+                {siteConfig.email}
+              </a>{" "}
+              to request an appointment.
+            </p>
+          </noscript>
           <BookingForm />
         </div>
       </div>

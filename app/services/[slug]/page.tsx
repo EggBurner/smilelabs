@@ -72,6 +72,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
               src={service.image}
               alt={service.imageAlt}
               fill
+              placeholder="blur"
               preload
               sizes="(min-width: 1024px) 28rem, 100vw"
               className="object-cover"

@@ -29,8 +29,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(dentistJsonLd()) }}
         />
+        <a
+          href="#main"
+          className="sr-only z-(--z-toast) rounded-(--radius-md) bg-(--color-primary) px-4 py-3 text-sm font-semibold text-(--color-on-primary) focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to main content
+        </a>
         <Header />
-        <main className="flex-1 pb-24 md:pb-0">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 pb-24 md:pb-0">
+          {children}
+        </main>
         <Footer />
         <MobileStickyBar />
       </body>

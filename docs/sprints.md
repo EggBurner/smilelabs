@@ -104,6 +104,9 @@ Avoid  Buzzword-heavy lines like "unlock your potential," generic stock mockups,
 - Layout-shift and load-time check against the Lighthouse 90+ target on all 6 public pages
 - Baseline no-JS usability check on informational pages
 
+> Done: source photos downscaled (≈24 MB → 1.4 MB) and loaded via static imports (blur placeholder, immutable cache, AVIF/WebP); skip link + focusable `<main>`; scroll padding so the sticky header/bottom bar never hide focused content; input borders at 3:1 (`--color-border-input`); message hint linked via `aria-describedby`; submitting state announced; token text pairs all ≥ 4.5:1. No-JS: all 6 pages server-render content, headings, and plain nav links; the Book form posts (no PII in the URL) and a `<noscript>` notice points to phone/email.
+> Manual (owner, in browser): Lighthouse 90+ on all 6 pages (AC-61/62) and mobile/desktop overlap / horizontal-scroll check (AC-55).
+
 ---
 
 ## Sprint 6 — Hardening & Delivery Trust
@@ -123,4 +126,6 @@ Avoid  Buzzword-heavy lines like "unlock your potential," generic stock mockups,
 - Footer concept-project disclaimer (fictional clinic, no real bookings) that doesn't alter form behavior
 - Resend sender address on a verified domain, with delivery reported unavailable if unverified
 
-> Open items carried from `acceptance-criteria.md`: rate-limit threshold/window, accepted phone format, and verified Resend sender domain are not yet defined in `notes.md` — needed before AC-67/AC-69/AC-72 can be finalized.
+> Open items carried from `acceptance-criteria.md`: accepted phone format and verified Resend sender domain are not yet defined in `notes.md` — needed before AC-69/AC-72 can be finalized.
+
+> Done (AC-67): booking API rate limit is **5 requests per client IP per 10 minutes**, in-memory sliding window (`lib/rate-limit.ts`). Every attempt counts and is checked before parsing, so a limited request never reaches Resend; the API returns `429` + `Retry-After`, and the Book page shows a wait-or-call message instead of success. Counts are per server process (reset on restart, not shared across instances).
