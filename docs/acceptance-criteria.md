@@ -84,11 +84,11 @@
 
 ## US-22
 - AC-22.1 - Given a prospective patient opens the Contact page, When the page finishes loading, Then the page displays Brightline Dental's configured phone number and email address.
-- AC-22.2 - Dummy contact information.
+- AC-22.2 - Given no configured Brightline Dental contact value exists, When a prospective patient opens the Contact page, Then the page does not display a fabricated phone number or email address.
 
 ## US-23
 - AC-23.1 - Given a prospective patient opens the Contact page, When the page finishes loading, Then it displays the configured Brightline Dental address.
-- AC-23.2 - dummy address, dummy directions.
+- AC-23.2 - Given directions context is configured, When a prospective patient views the Contact page, Then the configured directions context is displayed.
 
 ## US-24
 - AC-24.1 - Given a visitor opens the Privacy page, When the page finishes loading, Then it displays the Brightline Dental privacy information.
@@ -264,3 +264,37 @@ hours 9:00 - 20:00 utc
 ## US-66
 - AC-66.1 - Given an application error occurs, When the error is shown to a visitor, Then the displayed message contains no stack trace or credential.
 - AC-66.2 - Given an API or email provider failure occurs, When the response is returned, Then the visitor sees a support or retry message rather than internal provider details.
+
+## US-67
+- AC-67.1 - Given the configured booking API rate limit has not been exceeded, When a visitor submits a complete valid appointment payload, Then the API processes the submission normally.
+- AC-67.2 - Given the configured booking API rate limit has been exceeded, When another appointment payload is submitted, Then the API rejects the submission and sends no patient or clinic email.
+- AC-67.3 - Given a rate-limited submission is received, When the API returns the rejection, Then the Book page does not display appointment-request acceptance.
+
+## US-68
+- AC-68.1 - Given the clinic's timezone is configured and the visitor timezone differs, When the Open now/Closed badge is rendered at a given instant, Then the badge uses the clinic timezone to determine the clinic's local operating status.
+- AC-68.2 - Given the clinic timezone is not configured, When the Open now/Closed badge is rendered, Then the clinic timezone value is reported as missing and no timezone-local open or closed determination is invented.
+
+## US-69
+- AC-69.1 - Given a prospective patient enters a phone number that satisfies the configured phone validation format, When the phone field is validated, Then the form accepts the value.
+- AC-69.2 - Given a prospective patient enters a phone number that does not satisfy the configured phone validation format, When the phone field is validated, Then the form identifies the phone field as invalid.
+- AC-69.3 - Given a prospective patient submits an invalid phone number, When the API validates the booking payload, Then the appointment request is rejected and no patient or clinic email is sent.
+
+## US-70
+- AC-70.1 - Given a prospective patient opens the appointment form, When the form instructions are displayed, Then the form includes a visible note stating that the patient should not enter medical details.
+- AC-70.2 - Given a prospective patient views the no-medical-details note, When the patient inspects it, Then the note is displayed next to or within the appointment form rather than only in hidden metadata.
+
+## US-71
+- AC-71.1 - Given a visitor views any public page, When the page footer is rendered, Then the footer identifies Brightline Dental as a fictional clinic.
+- AC-71.2 - Given a visitor views the page footer, When the visitor inspects the concept-project disclaimer, Then the disclaimer states that the site does not accept real bookings.
+- AC-71.3 - Given a visitor submits the appointment form, When the concept-project disclaimer is viewed, Then it does not change the appointment submission behavior specified for the form.
+
+## US-72
+- AC-72.1 - Given Resend is configured for Brightline Dental email delivery, When the application prepares a patient confirmation or clinic notification, Then the sender address uses the verified Resend sender domain.
+- AC-72.2 - Given the configured sender domain is not verified in Resend, When the application prepares an appointment email, Then email delivery is reported as unavailable and no appointment acceptance is shown.
+- AC-72.3 - Given a valid appointment payload is processed and Resend accepts both required emails, When delivery completes, Then both emails use the verified Brightline Dental sender address.
+
+## Open Issues
+- US-25 and US-68 - The clinic timezone and operating hours are not defined in notes.md.
+- US-67 - The notes.md do not define the booking API rate-limit threshold, time window, or identifier used to count submissions.
+- US-69 - The notes.md do not define the accepted phone number format or country-specific validation rules.
+- US-72 - The notes.md do not provide the verified Resend sender domain or sender address.

@@ -77,3 +77,9 @@
 - @US-64 - As a deployment operator, I want the production application to build and start successfully from the declared Next.js configuration so that releases can be deployed predictably.
 - @US-65 - As a clinic administrator, I want appointment submissions and email delivery outcomes observable through application logs and provider responses so that failures can be diagnosed without exposing patient content unnecessarily.
 - @US-66 - As a visitor, I want application errors to present a concise, non-sensitive message so that I understand what happened without seeing internal implementation details.
+- @US-67 - As a clinic administrator, I want the booking API to rate-limit appointment submissions so that automated traffic does not spam the clinic's Resend quota.
+- @US-68 - As a visitor, I want the Open now/Closed badge to use the clinic's timezone so that its hours are shown according to the clinic's local time rather than the visitor's location.
+- @US-69 - As a prospective patient, I want the appointment form to validate my phone number so that I provide a usable main follow-up channel.
+- @US-70 - As a prospective patient, I want the appointment form to state that I should not enter medical details so that I understand it is not intended for health-information collection.
+- @US-71 - As a visitor, I want a concept-project disclaimer in the footer so that I understand Brightline Dental is fictional and that the site does not accept real bookings.
+- @US-72 - As a clinic administrator, I want patient confirmations and clinic notifications sent from a Resend sender address on a verified domain so that clinic emails are more likely to be delivered and are not sent from an unverified address.
