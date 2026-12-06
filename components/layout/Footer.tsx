@@ -3,7 +3,8 @@ import { NAV_ITEMS, siteConfig } from "@/lib/site-config";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-(--color-border) bg-(--color-surface)">
+    // Mobile bottom padding clears the fixed MobileStickyBar (tap target + p-2 + border + safe area).
+    <footer className="border-t border-(--color-border) bg-(--color-surface) pb-[calc(var(--tap-min)+1rem+1px+env(safe-area-inset-bottom))] md:pb-0">
       <div className="mx-auto flex w-full max-w-[var(--container-page)] flex-col gap-4 px-[var(--space-gutter)] py-8 text-sm text-(--color-text-muted) sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; {siteConfig.name}</p>
         <nav aria-label="Footer">
