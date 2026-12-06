@@ -1,69 +1,96 @@
-import Image from "next/image";
+import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
+
+const benefits = [
+  {
+    title: "Appointment requests, not phone tag",
+    body: "Tell us what you need and when works for you online. Our team confirms the details rather than leaving you on hold.",
+  },
+  {
+    title: "Care explained before it's delivered",
+    body: "Every visit starts with a plain-language walkthrough of what's happening and why, so there are no surprises on your bill or in the chair.",
+  },
+  {
+    title: "A team, not a rotation of strangers",
+    body: "You can see who you'll be meeting before you book: names, roles, and backgrounds, not just a generic clinic photo.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <section className="mx-auto w-full max-w-[var(--container-page)] px-[var(--space-gutter)] pt-10 pb-[var(--space-section)] md:pt-16">
+        <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
+          <div>
+            <p className="text-sm font-semibold tracking-tight text-(--color-primary)">
+              {siteConfig.name}
+            </p>
+            <h1 className="mt-3 text-4xl font-bold tracking-tight text-(--color-text) sm:text-5xl">
+              {siteConfig.tagline}
+            </h1>
+            <p className="mt-5 max-w-prose text-lg text-(--color-text-muted)">
+              {siteConfig.description}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/book"
+                className="flex min-h-(--tap-min) items-center rounded-(--radius-md) bg-(--color-primary) px-5 text-sm font-semibold text-(--color-on-primary) transition-colors duration-(--dur-fast) hover:bg-(--color-primary-hover)"
+              >
+                Request an appointment
+              </Link>
+              <a
+                href={siteConfig.phoneHref}
+                className="flex min-h-(--tap-min) items-center rounded-(--radius-md) border border-(--color-border-strong) px-5 text-sm font-semibold text-(--color-text) transition-colors duration-(--dur-fast) hover:bg-(--color-surface)"
+              >
+                Call {siteConfig.phoneDisplay}
+              </a>
+            </div>
+            <p className="mt-6 text-sm text-(--color-text-muted)">
+              Curious what we treat?{" "}
+              <Link href="/services" className="font-medium text-(--color-primary) underline-offset-2 hover:underline">
+                See our services
+              </Link>{" "}
+              or{" "}
+              <Link href="/team" className="font-medium text-(--color-primary) underline-offset-2 hover:underline">
+                meet the team
+              </Link>
+              .
+            </p>
+          </div>
+
+          <div className="flex aspect-square items-center justify-center rounded-(--radius-xl) bg-(--color-surface-tint) shadow-(--shadow-lg) md:aspect-[4/5]">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-24 w-24 text-teal-600 md:h-32 md:w-32"
+              aria-hidden="true"
+              fill="none"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <path
+                d="M12 3c-2.1 0-3.6 1.1-4.6 1.1-1.2 0-2.4-.6-3.4-.1C2.6 4.6 2 6.1 2 8c0 3.4 1.3 7 2.6 9.4.8 1.5 1.6 2.6 2.6 2.6.9 0 1.2-.7 1.6-2.1.4-1.5.7-3.1 1.6-3.1s1.2 1.6 1.6 3.1c.4 1.4.7 2.1 1.6 2.1 1 0 1.8-1.1 2.6-2.6C17.7 15 19 11.4 19 8c0-1.9-.6-3.4-2-4-1-.5-2.2.1-3.4.1C12.6 4.1 12 3 12 3Z"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="border-t border-(--color-border) bg-(--color-surface)">
+        <div className="mx-auto w-full max-w-[var(--container-page)] px-[var(--space-gutter)] py-[var(--space-section)]">
+          <h2 className="text-2xl font-bold tracking-tight text-(--color-text)">
+            Why patients choose Brightline
+          </h2>
+          <div className="mt-8 grid gap-8 divide-y divide-(--color-border) md:grid-cols-3 md:divide-y-0 md:divide-x">
+            {benefits.map((benefit) => (
+              <div key={benefit.title} className="pt-8 first:pt-0 md:pt-0 md:px-8 md:first:pl-0 md:last:pr-0">
+                <h3 className="text-lg font-semibold text-(--color-text)">{benefit.title}</h3>
+                <p className="mt-2 text-(--color-text-muted)">{benefit.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
